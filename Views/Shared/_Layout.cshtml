@@ -1,0 +1,80 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@using System.Globalization
+@using HW7.Resources
+@inject IHtmlLocalizer<SharedResources> SharedLocalizer
+
+<!DOCTYPE html>
+<html lang="@CultureInfo.CurrentCulture.Name">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - @SharedLocalizer["AppName"]</title>
+    <link rel="stylesheet" href="~/css/site.css?v=2" />
+</head>
+<body>
+    <div class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container">
+            <div class="navbar-header">
+                @Html.ActionLink(
+                    SharedLocalizer["AppTitle"].Value,
+                    "Index",
+                    "Student",
+                    null,
+                    new { @class = "navbar-brand" }
+                )
+            </div>
+            <div class="navbar-right" style="padding-top: 8px;">
+                <div class="dropdown" style="display: inline-block;">
+                    <button class="btn btn-default dropdown-toggle" type="button" id="languageDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        @GetCurrentLanguageName() <span class="caret"></span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-right" aria-labelledby="languageDropdown">
+                        <li @Html.Raw(GetActiveClass("uk-UA"))>
+                            <a href="@Url.Action("SetLanguage", "Home", new { culture = "uk-UA", returnUrl = Context.Request.Path })">Українська</a>
+                        </li>
+                        <li @Html.Raw(GetActiveClass("en-US"))>
+                            <a href="@Url.Action("SetLanguage", "Home", new { culture = "en-US", returnUrl = Context.Request.Path })">English</a>
+                        </li>
+                        <li @Html.Raw(GetActiveClass("fr-FR"))>
+                            <a href="@Url.Action("SetLanguage", "Home", new { culture = "fr-FR", returnUrl = Context.Request.Path })">Français</a>
+                        </li>
+                        <li @Html.Raw(GetActiveClass("ru-RU"))>
+                            <a href="@Url.Action("SetLanguage", "Home", new { culture = "ru-RU", returnUrl = Context.Request.Path })">Русский</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer>
+            <p>&copy; @SharedLocalizer["Footer"] @DateTime.Now - @SharedLocalizer["AppName"]</p>
+        </footer>
+    </div>
+    
+    <!-- локальні файли чомусь відвалились, довелося підключити через сідіен -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+
+@functions {
+    string GetCurrentLanguageName()
+    {
+        return CultureInfo.CurrentCulture.Name switch
+        {
+            "uk-UA" => "Українська",
+            "en-US" => "English",
+            "fr-FR" => "Français",
+            _ => "Українська"
+        };
+    }
+    
+    string GetActiveClass(string culture)
+    {
+        return CultureInfo.CurrentCulture.Name == culture ? "class=\"active\"" : "";
+    }
+}

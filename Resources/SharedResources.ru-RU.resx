@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+            
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="AddToDb" xml:space="preserve">
+        <value>Добавить в БД</value>
+    </data>
+    <data name="Age" xml:space="preserve">
+        <value>Возраст</value>
+    </data>
+    <data name="AppName" xml:space="preserve">
+        <value>Пример на локализацию</value>
+    </data>
+    <data name="AppTitle" xml:space="preserve">
+        <value>Список студентов</value>
+    </data>
+    <data name="BackToList" xml:space="preserve">
+        <value>Вернутся к списку</value>
+    </data>
+    <data name="CreateNewStudent" xml:space="preserve">
+        <value>Создать нового студента</value>
+    </data>
+    <data name="CreateTitle" xml:space="preserve">
+        <value>Создать</value>
+    </data>
+    <data name="DeleteButton" xml:space="preserve">
+        <value>Да, удалить</value>
+    </data>
+    <data name="DeleteConfirm" xml:space="preserve">
+        <value>Вы уверены, что хотите удалить студента?</value>
+    </data>
+    <data name="DeleteLink" xml:space="preserve">
+        <value>Удалить</value>
+    </data>
+    <data name="DeleteTitle" xml:space="preserve">
+        <value>Удалить</value>
+    </data>
+    <data name="DetailsLink" xml:space="preserve">
+        <value>Детали</value>
+    </data>
+    <data name="DetailsTitle" xml:space="preserve">
+        <value>Подробности по студенту</value>
+    </data>
+    <data name="EditLink" xml:space="preserve">
+        <value>Отредактировать</value>
+    </data>
+    <data name="EditTitle" xml:space="preserve">
+        <value>Редактирование</value>
+    </data>
+    <data name="Footer" xml:space="preserve">
+        <value>Сделано вот этими руками Олександра</value>
+    </data>
+    <data name="GPA" xml:space="preserve">
+        <value>Средний бал</value>
+    </data>
+    <data name="Name" xml:space="preserve">
+        <value>Имя</value>
+    </data>
+    <data name="Save" xml:space="preserve">
+        <value>Сохранить</value>
+    </data>
+    <data name="Student" xml:space="preserve">
+        <value>Студент</value>
+    </data>
+    <data name="StudentListTitle" xml:space="preserve">
+        <value>Список студентов</value>
+    </data>
+    <data name="StudentNotFound" xml:space="preserve">
+        <value>Студента с id {0} не найдено</value>
+    </data>
+    <data name="Surname" xml:space="preserve">
+        <value>Фамилия</value>
+    </data>
+</root>

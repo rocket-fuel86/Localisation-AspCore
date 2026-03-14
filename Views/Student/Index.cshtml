@@ -1,0 +1,60 @@
+﻿@model IEnumerable<HW7.Student>
+@using Microsoft.AspNetCore.Mvc.Localization
+@using HW7.Resources 
+@inject IViewLocalizer Localizer
+@inject IHtmlLocalizer<SharedResources> SharedLocalizer
+
+@{
+    ViewData["Title"] = SharedLocalizer["StudentListTitle"];
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>@SharedLocalizer["StudentListTitle"]</h1>
+
+<p>
+    <a asp-action="Create">@SharedLocalizer["CreateNewStudent"]</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Surname)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Age)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.GPA)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Surname)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Age)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.GPA)
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">@SharedLocalizer["EditLink"]</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">@SharedLocalizer["DetailsLink"]</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">@SharedLocalizer["DeleteLink"]</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
